@@ -9,10 +9,8 @@ export default function Loading() {
         <Skeleton className="h-4 w-80" />
       </div>
 
-      {/* Search Bar */}
       <Skeleton className="h-10 w-full rounded-lg" />
 
-      {/* Tabs */}
       <div className="grid grid-cols-4 gap-2">
         <Skeleton className="h-10 rounded-md" />
         <Skeleton className="h-10 rounded-md" />
@@ -20,7 +18,7 @@ export default function Loading() {
         <Skeleton className="h-10 rounded-md" />
       </div>
 
-      {/* User Cards */}
+  
       <div className="space-y-4">
         {Array.from({ length: 5 }).map((_, index) => (
           <div

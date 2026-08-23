@@ -11,12 +11,10 @@ const startServer = async () => {
     await connectDatabase();
 
     const httpServer = http.createServer(app);
-
     initializeSocket(httpServer);
 
     httpServer.listen(PORT, "0.0.0.0", () => {
       console.log(`V-EGAL Socket Server running on port ${PORT}`);
-      console.log(`Health: http://localhost:${PORT}/health`);
     });
   } catch (error) {
     console.error("Failed to start V-EGAL Socket Server:", error);

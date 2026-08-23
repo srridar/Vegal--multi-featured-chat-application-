@@ -30,158 +30,88 @@ const requireSocket = () => {
   return socket;
 };
 
-/*
-|--------------------------------------------------------------------------
-| ROOM
-|--------------------------------------------------------------------------
-*/
+// ROOM
 
-export const joinRoom = (
-  payload: JoinRoomPayload
-): void => {
+export const joinRoom = (payload: JoinRoomPayload): void => {
   const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.JOIN_ROOM,
-    payload
-  );
+  console.log(" JOIN ROOM:", payload);
+
+  socket.emit(SOCKET_EVENTS.JOIN_ROOM, payload);
 };
 
-export const leaveRoom = (
-  payload: LeaveRoomPayload
-): void => {
+export const leaveRoom = (payload: LeaveRoomPayload): void => {
   const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.LEAVE_ROOM,
-    payload
-  );
+  console.log(" LEAVE ROOM:", payload);
+
+  socket.emit(SOCKET_EVENTS.LEAVE_ROOM, payload);
 };
 
-/*
-|--------------------------------------------------------------------------
-| MESSAGE
-|--------------------------------------------------------------------------
-*/
+// MESSAGE
 
-export const sendMessage = (
-  payload: SendMessagePayload
-): void => {
+export const sendMessage = (payload: SendMessagePayload): void => {
   const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.SEND_MESSAGE,
-    payload
-  );
+  console.log(" SEND MESSAGE:", payload);
+
+  socket.emit(SOCKET_EVENTS.SEND_MESSAGE, payload);
 };
 
-export const deleteMessage = (
-  payload: DeleteMessagePayload
-): void => {
+// CALL
+
+export const callUser = (payload: CallUserPayload): void => {
   const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.DELETE_MESSAGE,
-    payload
-  );
+  socket.emit(SOCKET_EVENTS.CALL_USER, payload);
 };
 
-export const editMessage = (
-  payload: EditMessagePayload
-): void => {
+export const acceptCall = (payload: CallAcceptedPayload): void => {
   const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.EDIT_MESSAGE,
-    payload
-  );
+  socket.emit(SOCKET_EVENTS.CALL_ACCEPTED, payload);
 };
 
-/*
-|--------------------------------------------------------------------------
-| CALL
-|--------------------------------------------------------------------------
-*/
-
-export const callUser = (
-  payload: CallUserPayload
-): void => {
+export const rejectCall = (payload: CallRejectedPayload): void => {
   const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.CALL_USER,
-    payload
-  );
+  socket.emit(SOCKET_EVENTS.CALL_REJECTED, payload);
 };
 
-export const acceptCall = (
-  payload: CallAcceptedPayload
-): void => {
+export const endCall = (payload: CallEndedPayload): void => {
   const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.CALL_ACCEPTED,
-    payload
-  );
+  socket.emit(SOCKET_EVENTS.CALL_ENDED, payload);
 };
 
-export const rejectCall = (
-  payload: CallRejectedPayload
-): void => {
+// WEBRTC
+
+export const sendOffer = (payload: OfferPayload): void => {
   const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.CALL_REJECTED,
-    payload
-  );
+  socket.emit(SOCKET_EVENTS.OFFER, payload);
 };
 
-export const endCall = (
-  payload: CallEndedPayload
-): void => {
+export const sendAnswer = (payload: AnswerPayload): void => {
   const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.CALL_ENDED,
-    payload
-  );
+  socket.emit(SOCKET_EVENTS.ANSWER, payload);
 };
 
-/*
-|--------------------------------------------------------------------------
-| WEBRTC
-|--------------------------------------------------------------------------
-*/
-
-export const sendOffer = (
-  payload: OfferPayload
-): void => {
+export const sendIceCandidate = (payload: IceCandidatePayload): void => {
   const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.OFFER,
-    payload
-  );
+  socket.emit(SOCKET_EVENTS.ICE_CANDIDATE, payload);
 };
 
-export const sendAnswer = (
-  payload: AnswerPayload
-): void => {
-  const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.ANSWER,
-    payload
-  );
+export const deleteMessage = (payload: DeleteMessagePayload): void => {
+  const socket = requireSocket();
+  socket.emit(SOCKET_EVENTS.DELETE_MESSAGE, payload);
 };
 
-export const sendIceCandidate = (
-  payload: IceCandidatePayload
-): void => {
-  const socket = requireSocket();
 
-  socket.emit(
-    SOCKET_EVENTS.ICE_CANDIDATE,
-    payload
-  );
+export const editMessage = (payload: EditMessagePayload): void => {
+  const socket = requireSocket();
+  socket.emit(SOCKET_EVENTS.EDIT_MESSAGE, payload);
 };

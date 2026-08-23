@@ -1,10 +1,7 @@
 
 import cloudinary from "./cloudinary";
 
-export const deleteFile = async (
-  publicId: string,
-  resourceType: "image" | "video" | "raw" = "image"
-) => {
+export const deleteFile = async ( publicId: string, resourceType: "image" | "video" | "raw" = "image") => {
   try {
     const result = await cloudinary.uploader.destroy(publicId, {
       resource_type: resourceType,
@@ -16,4 +13,3 @@ export const deleteFile = async (
     throw new Error("Cloudinary file deletion failed");
   }
 };
-

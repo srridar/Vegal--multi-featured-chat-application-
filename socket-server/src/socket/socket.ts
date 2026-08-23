@@ -16,17 +16,13 @@ export const initializeSocket = (server: HTTPServer) => {
       origin: clientUrl,
       credentials: true,
     },
-
     transports: ["websocket", "polling"],
   });
 
   io.use(authenticateSocket);
 
   io.on("connection", (socket) => {
-    console.log(
-      `Connected: ${socket.id} | User: ${socket.data.user.id}`
-    );
-
+    console.log( `Connected: ${socket.id} | User: ${socket.data.userId}`);
     registerSocketHandlers(io, socket);
   });
 

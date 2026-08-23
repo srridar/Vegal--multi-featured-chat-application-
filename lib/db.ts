@@ -5,9 +5,7 @@ const getMongoDBUri = (): string => {
     const uri = process.env.MONGODB_URI;
 
     if (!uri) {
-        throw new Error(
-            "MONGODB_URI environment variable is not defined"
-        );
+        throw new Error("MONGODB_URI environment variable is not defined");
     }
 
     return uri;

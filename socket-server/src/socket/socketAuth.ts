@@ -1,46 +1,45 @@
 import jwt from "jsonwebtoken";
 import { Socket } from "socket.io";
+import { parse } from "cookie";
 
 interface JwtPayload {
   userId: string;
 }
 
-export const authenticateSocket = ( socket: Socket, next: (err?: Error) => void
-) => {
+export const authenticateSocket = (socket: Socket, next: (err?: Error) => void) => {
   try {
     const secret = process.env.JWT_SECRET;
 
     if (!secret) {
-      console.error("JWT_SECRET is not configured");
-      return next(
-        new Error("Authentication service unavailable")
-      );
+      return next(new Error("JWT secret not configured"));
     }
 
-    const token = socket.handshake.auth?.token;
+    const cookieHeader = socket.handshake.headers.cookie;
 
-    if (!token || typeof token !== "string") {
-      return next(new Error("Authentication required"));
+    if (!cookieHeader) {
+      return next(new Error("Authentication cookie required"));
+    }
+
+    const cookies = parse(cookieHeader);
+    const token = cookies.token;
+
+    if (!token) {
+      return next(new Error("Authentication token required"));
     }
 
     const decoded = jwt.verify(token, secret) as JwtPayload;
 
     if (!decoded.userId) {
-      return next(
-        new Error("Invalid authentication token")
-      );
+      return next(new Error("Invalid authentication token"));
     }
 
-    socket.data.user = {
-      id: decoded.userId,
-    };
+    socket.data.userId = decoded.userId;
 
-    console.log(`Authenticated: ${decoded.userId}`);
+    console.log(`Authenticated socket user: ${decoded.userId}`);
 
     next();
-  } catch (err) {
-    console.error("Socket authentication failed:", err);
-
+  } catch (error) {
+    console.error("Socket authentication failed:", error);
     next(new Error("Invalid or expired token"));
   }
 };

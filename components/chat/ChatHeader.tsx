@@ -47,10 +47,6 @@ export default function ChatHeader({ chat }: ChatHeaderProps) {
 
   const displayName = chat.type === "private" ? chat.receiver?.username || "Unknown User" : chat.name || "Unnamed Group";
 
-  const displayAvatar =
-    chat.type === "private"
-      ? chat.receiver?.avatar || "/default-avatar.png"
-      : chat.avatar || "/default-avatar.png";
 
   const isOnline =
     chat.type === "private"

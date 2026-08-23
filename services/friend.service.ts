@@ -19,8 +19,7 @@ export const getAllFriends = async (userId: string): Promise<UserResponse> => {
             { user2: userId },
         ],
         isBlocked: false,
-    })
-        .populate("user1", "-password -__v")
+    }).populate("user1", "-password -__v")
         .populate("user2", "-password -__v")
         .lean();
 

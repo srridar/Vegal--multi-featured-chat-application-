@@ -12,7 +12,10 @@ interface SocketContextType {
   connected: boolean;
 }
 
-const SocketContext = createContext<SocketContextType>({ socket: null, connected: false });
+const SocketContext = createContext<SocketContextType>({
+  socket: null,
+  connected: false,
+});
 
 interface SocketProviderProps {
   children: ReactNode;
@@ -32,6 +35,7 @@ export default function SocketProvider({ children }: SocketProviderProps) {
     }
 
     const socketInstance = initializeSocket();
+
     setSocket(socketInstance);
     setConnected(socketInstance.connected);
 
@@ -45,13 +49,13 @@ export default function SocketProvider({ children }: SocketProviderProps) {
       setConnected(false);
     };
 
-    const handleConnectError = (err: Error) => {
-      console.error("Socket Connection Error:", err.message);
+    const handleConnectError = (error: Error) => {
+      console.error("Socket connection error:", error.message);
       setConnected(false);
     };
 
     const handleMessageError = (error: { message: string }) => {
-      console.error("Message Error:", error.message);
+      console.error("Message error:", error.message);
     };
 
     socketInstance.on("connect", handleConnect);

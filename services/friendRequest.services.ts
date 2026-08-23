@@ -78,7 +78,6 @@ export const acceptFriendRequest = async (requestId: string, userId: string) => 
     try {
         session.startTransaction();
 
-
         if (!mongoose.Types.ObjectId.isValid(requestId) || !mongoose.Types.ObjectId.isValid(userId)) {
             throw new Error("Invalid ID");
         }

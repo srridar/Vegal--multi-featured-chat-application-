@@ -1,14 +1,15 @@
 
 // ROOM TYPES
 
+// ROOM TYPES
+
 export interface JoinRoomPayload {
-  roomId: string;
+  chatId: string;
 }
 
 export interface LeaveRoomPayload {
-  roomId: string;
+  chatId: string;
 }
-
 
 // MESSAGE TYPES
 
@@ -20,7 +21,7 @@ export type SocketMessageType =
   | "file";
 
 export interface SendMessagePayload {
-  conversationId: string;
+  chatId: string;
   content: string;
   messageType?: SocketMessageType;
   tempId?: string;

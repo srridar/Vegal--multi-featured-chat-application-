@@ -2,21 +2,19 @@
 
 import { io, Socket } from "socket.io-client";
 
-const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:8008";
-
+const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL!;
 let socket: Socket | null = null;
 
 export const initializeSocket = (): Socket => {
-  if (socket?.connected) return socket;
 
   if (socket) {
-    socket.disconnect();
-    socket = null;
+    return socket;
   }
 
   socket = io(SOCKET_URL, {
     withCredentials: true,
     transports: ["websocket", "polling"],
+
     reconnection: true,
     reconnectionAttempts: Infinity,
     reconnectionDelay: 1000,
@@ -24,9 +22,17 @@ export const initializeSocket = (): Socket => {
     timeout: 20000,
   });
 
-  socket.on("connect", () => console.log("Socket connected:", socket?.id));
-  socket.on("disconnect", (reason) => console.log("Socket disconnected:", reason));
-  socket.on("connect_error", (err) => console.error("Socket connection error:", err.message));
+  socket.on("connect", () => {
+    console.log("Socket connected:", socket?.id);
+  });
+
+  socket.on("disconnect", (reason) => {
+    console.log("Socket disconnected:", reason);
+  });
+
+  socket.on("connect_error", (error) => {
+    console.error("Socket connection error:", error.message);
+  });
 
   return socket;
 };
@@ -34,19 +40,25 @@ export const initializeSocket = (): Socket => {
 export const getSocket = (): Socket | null => socket;
 
 export const disconnectSocket = (): void => {
-  socket?.disconnect();
-  socket = null;
+  if (socket) {
+    socket.disconnect();
+    socket = null;
+  }
 };
 
-export const emitEvent = <T = unknown>(event: string, payload?: T): void => {
-  if (!socket?.connected) throw new Error("Socket is not connected");
+export const emitEvent = (event: string, payload?: unknown): void => {
+  if (!socket?.connected) {
+    console.error("Socket is not connected");
+    return;
+  }
+
   socket.emit(event, payload);
 };
 
-export const onEvent = <T = unknown>(event: string, handler: (payload: T) => void): void => {
-  socket?.on(event, handler);
+export const onEvent = (event: string, callback: (...args: any[]) => void): void => {
+  socket?.on(event, callback);
 };
 
-export const offEvent = <T = unknown>(event: string, handler: (payload: T) => void): void => {
-  socket?.off(event, handler);
+export const offEvent = (event: string, callback: (...args: any[]) => void): void => {
+  socket?.off(event, callback);
 };

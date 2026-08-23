@@ -8,10 +8,7 @@ export type UploadFolder =
     | "video"
     | "avatars";
 
-export const uploadFile = async (
-    file: File,
-    folder: UploadFolder
-) => {
+export const uploadFile = async ( file: File, folder: UploadFolder) => {
     try {
         if (!file) {
             throw new Error("No file provided");
@@ -20,9 +17,7 @@ export const uploadFile = async (
         const bytes = await file.arrayBuffer();
         const buffer = Buffer.from(bytes);
 
-        const base64 = `data:${file.type};base64,${buffer.toString(
-            "base64"
-        )}`;
+        const base64 = `data:${file.type};base64,${buffer.toString( "base64")}`;
 
         const result = await cloudinary.uploader.upload(
             base64,
@@ -40,8 +35,6 @@ export const uploadFile = async (
         };
     } catch (error) {
         console.error("Cloudinary upload error:", error);
-
         throw new Error("Cloudinary upload failed");
     }
 };
-

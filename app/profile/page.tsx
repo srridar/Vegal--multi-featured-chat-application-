@@ -18,6 +18,8 @@ import {
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { logout } from "@/redux/slices/authSlice";
+import ProfileLoader from "@/components/general/ProfileLoader";
+import ProfileNotFound from "@/components/general/ProfileNotFound";
 
 
 type UserType = {
@@ -34,7 +36,6 @@ export default function ProfilePage() {
   const userId = useSelector(
     (state: RootState) => state.auth.user?.id
   );
-
 
   const [user, setUser] = useState<UserType | null>(null);
   const [profileLoading, setProfileLoading] = useState(true);
@@ -60,7 +61,6 @@ export default function ProfilePage() {
     }
   };
 
- 
   const handleLogout = async () => {
     try {
       await fetch("/api/auth/logout", {
@@ -83,21 +83,17 @@ export default function ProfilePage() {
 
   if (profileLoading) {
     return (
-      <div className="min-h-screen bg-[#050505] flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-500"></div>
-      </div>
+      <ProfileLoader />
     );
   }
 
   if (!user) {
-    return <div className="min-h-screen bg-[#050505] flex items-center justify-center text-red-400">User not found</div>;
+    return <ProfileNotFound />;
   }
-
   return (
     <div className="relative z-10 min-h-screen bg-[#050505] text-slate-200 selection:bg-teal-500/30 overflow-x-hidden ">
 
-      <div className="fixed inset-0 z-0 pointer-events-none bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),
-      linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px]">
+      <div className="fixed inset-0 z-0 pointer-events-none bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px), linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px]">
       </div>
 
       <div className="fixed inset-0 overflow-hidden -z-10">

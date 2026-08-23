@@ -22,10 +22,7 @@ export const generateToken = (userId: string) => {
 
 export const verifyToken = (token: string) => {
     try {
-        return jwt.verify(
-            token,
-            getJwtSecret()
-        ) as { userId: string };
+        return jwt.verify(token, getJwtSecret()) as { userId: string };
     } catch (error) {
         console.error("JWT verification failed:", error);
         return null;
@@ -56,7 +53,6 @@ export const removeAuthCookie = async () => {
 
 export const getUserFromToken = async () => {
     const cookieStore = await cookies();
-
     const token = cookieStore.get("token")?.value;
 
     if (!token) {
@@ -64,7 +60,6 @@ export const getUserFromToken = async () => {
     }
 
     const decoded = verifyToken(token);
-
     return decoded ? decoded.userId : null;
 };
 

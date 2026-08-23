@@ -6,7 +6,7 @@ import { connectToDatabase } from "@/lib/db";
 export async function GET(req: NextRequest,  context: { params: Promise<{ chatId: string }> }) {
   try {
     await connectToDatabase();
-    const userId = isAuthenticated(req);
+    const userId = await isAuthenticated(req);
     const { chatId } = await context.params;
 
     if (!userId) {
@@ -21,9 +21,6 @@ export async function GET(req: NextRequest,  context: { params: Promise<{ chatId
     }
     
     const chat = await getChatById(chatId, userId);
-
-
-    console.log("Fetched chat:", chat);
 
     return NextResponse.json(
       { data: chat },

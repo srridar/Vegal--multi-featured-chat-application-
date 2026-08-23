@@ -12,7 +12,6 @@ import { toast } from "sonner";
 import { AddFriend } from "@/helper/friend"
 import type { User } from "@/types/call";
 
-
 export default function ChatSidebar() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"all" | "friends" | "chat">("all");
@@ -22,7 +21,6 @@ export default function ChatSidebar() {
 
   const currentUser = useSelector((state: RootState) => state.auth.user);
   const router = useRouter();
-
 
   const handleUserClick = async (receiverId: string) => {
     try {
@@ -48,9 +46,18 @@ export default function ChatSidebar() {
 
   const fetchCurrentUser = async () => {
     try {
-      const response = await fetch("/api/currentuser");
+      const response = await fetch("/api/currentuser", {
+        credentials: "include",
+      });
+
       const data = await response.json();
-      setMe(data.currentUser);
+
+      if (!response.ok) {
+        console.error(data.message);
+        return;
+      }
+
+      setMe(data.user);
     } catch (error) {
       console.error("Error fetching current user:", error);
     }
@@ -111,7 +118,6 @@ export default function ChatSidebar() {
     }
   };
 
-
   const handleAddFrined = async (receiverId: string) => {
     try {
       console.log(" receiver id is passing :" + receiverId);
@@ -123,7 +129,6 @@ export default function ChatSidebar() {
 
     }
   }
-
 
   useEffect(() => {
     fetchAllUsers();
@@ -164,6 +169,7 @@ export default function ChatSidebar() {
   const isFriend = (userId: string) => {
     return me?.friendList?.includes(userId) ?? false;
   };
+
   return (
     <div className="w-full h-screen bg-white/5 backdrop-blur-xl border-r border-white/10 flex flex-col">
       <div className="flex items-center justify-between p-4 border-b border-white/10">
@@ -172,10 +178,7 @@ export default function ChatSidebar() {
         </h1>
 
         <div className="flex flex-col items-start gap-1">
-          <div
-            onClick={() => router.push("/profile")}
-            className="relative w-8 h-8 cursor-pointer"
-          >
+          <div onClick={() => router.push("/profile")} className="relative w-8 h-8 cursor-pointer">
             <Image
               src={me?.avatar || "/person2.png"}
               alt="user"
@@ -235,7 +238,6 @@ export default function ChatSidebar() {
               onClick={() => handleUserClick(user.id)}
               className="flex items-center gap-3 p-3 rounded-xl cursor-pointer hover:bg-zinc-800 transition"
             >
-              {/* Avatar */}
               <div className="relative">
                 <Image
                   src={user.avatar || "/person2.png"}
@@ -246,7 +248,6 @@ export default function ChatSidebar() {
                 />
               </div>
 
-              {/* Info */}
               <div className="flex-1">
                 <h2 className="text-sm font-semibold text-white">
                   {user.username}
@@ -256,23 +257,16 @@ export default function ChatSidebar() {
               {!isMe(user.id) && (
                 <div className="flex gap-1">
                   {isFriend(user.id) ? (
-                    <Button
-                      className="font-mono bg-violet-700"
-                      onClick={() => messageHandler(user.id)}
-                    >
+                    <Button className="font-mono bg-violet-700" onClick={() => messageHandler(user.id)}>
                       Chat
                     </Button>
                   ) : (
-                    <Button
-                      className="font-mono bg-blue-500"
-                      onClick={() => handleAddFrined(user.id)}
-                    >
+                    <Button className="font-mono bg-blue-500" onClick={() => handleAddFrined(user.id)}>
                       Add Friend
                     </Button>
                   )}
                 </div>
               )}
-
             </div>
           ))
         ) : (

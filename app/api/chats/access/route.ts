@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
 
         const { targetUserId } = await req.json();
         const chat = await accessChat(userId, targetUserId);   
-        console.log("Chat fetched successfully:", chat);
+    
         return NextResponse.json(
             {
                 success: true,
